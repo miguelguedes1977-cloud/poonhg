@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://kgaemn6s1k58"]
+
+[ext_resource type="Texture2D" uid="uid://bk6y2gmtdlv58" path="res://recursos/images.jpg" id="1_evvns"]
+[ext_resource type="Script" uid="uid://c2mjissppn366" path="res://scripts/raquete.gd" id="2_yq54j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ap6j"]
+size = Vector2(200, 30)
+
+[node name="jogo" type="Node2D" unique_id=1635936843]
+
+[node name="cenario" type="Sprite2D" parent="." unique_id=1406629369]
+position = Vector2(1.0000458, 4.0000005)
+scale = Vector2(1.44, 1.44)
+texture = ExtResource("1_evvns")
+centered = false
+
+[node name="raquete" type="CharacterBody2D" parent="." unique_id=1227956115]
+script = ExtResource("2_yq54j")
+
+[node name="ColorRect" type="ColorRect" parent="raquete" unique_id=1882713298]
+offset_left = 260.0
+offset_top = 1200.0
+offset_right = 460.0
+offset_bottom = 1230.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="raquete" unique_id=1062311678]
+position = Vector2(360, 1215)
+shape = SubResource("RectangleShape2D_1ap6j")
