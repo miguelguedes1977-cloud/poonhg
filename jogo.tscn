@@ -1,28 +1,73 @@
 [gd_scene format=3 uid="uid://kgaemn6s1k58"]
 
 [ext_resource type="Texture2D" uid="uid://bk6y2gmtdlv58" path="res://recursos/images.jpg" id="1_evvns"]
-[ext_resource type="Script" uid="uid://c2mjissppn366" path="res://scripts/raquete.gd" id="2_yq54j"]
+[ext_resource type="Script" uid="uid://36fw0rfohka5" path="res://scripts/raquete (2).gd" id="2_evvns"]
+[ext_resource type="Script" uid="uid://c230x4rdbh7b7" path="res://bola.gd" id="3_1ap6j"]
+[ext_resource type="Texture2D" uid="uid://d37nnl1o0t65h" path="res://recursos/can-we-add-screaming-sun-to-the-sub-screaming-sun-rick-and-morty-11563649008ybad8mi9fd-removebg-preview.png" id="3_yq54j"]
+[ext_resource type="AudioStream" uid="uid://exd56be5b1uf" path="res://grito/universfield-male-death-scream-horror-352706.mp3" id="5_qn35j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ap6j"]
 size = Vector2(200, 30)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yq54j"]
+size = Vector2(480, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evvns"]
+size = Vector2(20, 737)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qn35j"]
+size = Vector2(25, 732)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ap6j"]
+radius = 63.07139
+
 [node name="jogo" type="Node2D" unique_id=1635936843]
 
 [node name="cenario" type="Sprite2D" parent="." unique_id=1406629369]
-position = Vector2(1.0000458, 4.0000005)
-scale = Vector2(1.44, 1.44)
+position = Vector2(1.0000458, 0)
+scale = Vector2(1.8494204, 3.7113407)
 texture = ExtResource("1_evvns")
 centered = false
 
 [node name="raquete" type="CharacterBody2D" parent="." unique_id=1227956115]
-script = ExtResource("2_yq54j")
+position = Vector2(-111, -538)
+script = ExtResource("2_evvns")
 
-[node name="ColorRect" type="ColorRect" parent="raquete" unique_id=1882713298]
+[node name="retangulo da raquete" type="ColorRect" parent="raquete" unique_id=1882713298]
 offset_left = 260.0
 offset_top = 1200.0
 offset_right = 460.0
 offset_bottom = 1230.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="raquete" unique_id=1062311678]
+[node name="quadrado dela" type="CollisionShape2D" parent="raquete" unique_id=1062311678]
 position = Vector2(360, 1215)
 shape = SubResource("RectangleShape2D_1ap6j")
+
+[node name="paredes" type="StaticBody2D" parent="." unique_id=1579778620]
+
+[node name="parede de cima" type="CollisionShape2D" parent="paredes" unique_id=417593520]
+position = Vector2(240, -3)
+shape = SubResource("RectangleShape2D_yq54j")
+
+[node name="parede de lado" type="CollisionShape2D" parent="paredes" unique_id=1730738512]
+position = Vector2(11, 358.5)
+shape = SubResource("RectangleShape2D_evvns")
+
+[node name="parade de lado" type="CollisionShape2D" parent="paredes" unique_id=1486342259]
+position = Vector2(467.5, 354)
+shape = SubResource("RectangleShape2D_qn35j")
+
+[node name="bola" type="CharacterBody2D" parent="." unique_id=1216764957]
+script = ExtResource("3_1ap6j")
+
+[node name="spritebola" type="Sprite2D" parent="bola" unique_id=1929215536]
+position = Vector2(195.5, 261)
+scale = Vector2(0.25303644, 0.22970293)
+texture = ExtResource("3_yq54j")
+
+[node name="corpo bola" type="CollisionShape2D" parent="bola" unique_id=1378239618]
+position = Vector2(196, 259)
+shape = SubResource("CircleShape2D_1ap6j")
+
+[node name="grito" type="AudioStreamPlayer2D" parent="bola" unique_id=170359234]
+stream = ExtResource("5_qn35j")
